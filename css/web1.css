@@ -1,1 +1,139 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  background: radial-gradient(circle at 30% 20%, #1b2735, #090a0f 70%);
+  color: #e6edf3;
+  padding: 24px;
+}
+
+.card {
+  width: 100%;
+  max-width: 380px;
+  background: #11161d;
+  border: 1px solid #2a3441;
+  border-radius: 14px;
+  padding: 32px 28px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.card h1 {
+  font-size: 22px;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: #8b98a5;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: #b8c2cc;
+  margin: 14px 0 6px;
+}
+
+input {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 8px;
+  border: 1px solid #2a3441;
+  background: #0d1117;
+  color: #e6edf3;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #388bfd;
+}
+
+button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #238636;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2ea043;
+}
+
+.message {
+  margin-top: 18px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.message.ok {
+  background: rgba(35, 134, 54, 0.15);
+  border: 1px solid #238636;
+  color: #3fb950;
+}
+
+.message.err {
+  background: rgba(248, 81, 73, 0.12);
+  border: 1px solid #f85149;
+  color: #ff7b72;
+}
+
+.flag-line {
+  margin-top: 10px;
+  font-family: "JetBrains Mono", Menlo, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: #e3b341;
+  word-break: break-all;
+}
+
+.sql-echo {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(139, 152, 165, 0.4);
+  font-family: "JetBrains Mono", Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #8b98a5;
+  word-break: break-all;
+}
+
+.hint {
+  margin-top: 22px;
+  font-size: 12px;
+  color: #8b98a5;
+}
+
+.hint summary {
+  cursor: pointer;
+}
+
+.hint ul {
+  margin: 10px 0 0 18px;
+  line-height: 1.9;
+}
+
+code {
+  background: #0d1117;
+  border: 1px solid #2a3441;
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: #79c0ff;
+}
