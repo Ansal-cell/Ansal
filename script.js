@@ -45,7 +45,7 @@ const CHALLENGES = {
     files: [
       {
         name: "re1_check",
-        href: "./files/re1_check",
+        href: "files/re1_check",
       },
     ],
     desc: `
@@ -61,7 +61,7 @@ const CHALLENGES = {
     files: [
       {
         name: "Crypto1.txt",
-        href: "./files/Crypto1.txt",
+        href: "files/Crypto1.txt",
       },
     ],
     desc: `
@@ -77,7 +77,7 @@ const CHALLENGES = {
     files: [
       {
         name: "misc1.png",
-        href: "./files/misc1.png",
+        href: "files/misc1.png",
       },
     ],
     desc: `
