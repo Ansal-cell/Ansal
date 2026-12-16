@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>practiceCTF</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="nav-brand" href="#/">
+        <span class="mark"><</span>
+        <span>practiceCTF</span>
+        <span class="mark">></span>
+        <span class="blink"></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#/">首页</a>
+        <a href="#/types">题库</a>
+        <a href="#/rank">排行榜</a>
+        <a class="cta-mini" href="javascript:void(0);" id="loginBtn">登录</a>
+        <a class="cta-mini logout-mini" href="javascript:void(0);" id="logoutBtn" hidden>退出</a>
+      </nav>
+    </header>
+    <main id="view-home" class="view">
+      <p class="eyebrow">夺旗挑战赛</p>
+      <h1>在层层信息之间，<span class="dim">找到flag</span></h1>
+      <p class="sub">———适合新手学习的地方</p>
+      <div class="stage">
+        <canvas id="trail"></canvas>
+        <canvas id="globe"></canvas>
+      </div>
+      <div class="cta-wrap">
+        <a class="cta-btn" href="#/types" id="startBtn">
+          <span>现在开始</span>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+      <div class="home-rank" id="homeRank"></div>
+    </main>
+    <section id="view-types" class="view types-page" hidden>
+      <div class="types-band">
+        <a class="back-link" href="#/">← 返回</a>
+        <h2>题库</h2>
+        <p>选择一道题型，开始你的第一次解题</p>
+      </div>
+      <div class="filters-wrap">
+        <div class="filters">
+          <div class="filter-rows">
+            <div class="filter-row" data-filter="type">
+              <span class="filter-key">题型</span>
+              <span class="filter-chips">
+                <button class="chip is-active" type="button" data-value="all">
+                  全部
+                </button>
+                <button class="chip" type="button" data-value="入门">
+                  入门
+                </button>
+                <button class="chip" type="button" data-value="WEB">WEB</button>
+                <button class="chip" type="button" data-value="MISC">
+                  MISC
+                </button>
+                <button class="chip" type="button" data-value="Crypto">
+                  Crypto
+                </button>
+                <button class="chip" type="button" data-value="Reverse">
+                  Reverse
+                </button>
+                <button class="chip" type="button" data-value="PWN">PWN</button>
+                <button class="chip" type="button" data-value="Mobile">
+                  Mobile
+                </button>
+              </span>
+            </div>
+          </div>
+          <label class="filter-search">
+            <input
+              id="typeSearch"
+              type="search"
+              placeholder="搜索题型 / 关键词"
+              aria-label="搜索题型"
+            />
+            <svg
+              class="search-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M20 20l-3.6-3.6"></path>
+            </svg>
+          </label>
+        </div>
+      </div>
+      <div class="types-grid" id="typesGrid">
+        <a
+          class="type-card"
+          href="javascript:void(0);"
+          data-type="入门"
+          data-keywords="入门题目 签到 基础 平台"
+          data-id="entry1"
+          data-title="入门题目"
+          data-env-link="./entry1.html"
+        >
+          <span class="card-name">入门题目</span>
+          <span class="card-stats">
+            <span class="stat n-blue"
+              ><b class="stat-num">01</b
+              ><span class="stat-lbl">编号</span></span
+            >
+            <span class="stat n-amber"
+              ><b class="stat-num">简单</b
+              ><span class="stat-lbl">难度</span></span
+            >
+          </span>
+          <span class="card-tags">
+            <span>入门</span>
+          </span>
+        </a>
+        <a
+          class="type-card"
+          href="javascript:void(0);"
+          data-type="WEB"
+          data-keywords="网站渗透 web 注入 sql xss 平台"
+          data-id="web1"
+          data-title="网站渗透"
+          data-env-link="./web1.html"
+        >
+          <span class="card-name">网站渗透</span>
+          <span class="card-stats">
+            <span class="stat n-blue"
+              ><b class="stat-num">01</b
+              ><span class="stat-lbl">编号</span></span
+            >
+            <span class="stat n-amber"
+              ><b class="stat-num">中等</b
+              ><span class="stat-lbl">难度</span></span
+            >
+          </span>
+          <span class="card-tags">
+            <span>WEB</span>
+          </span>
+        </a>
+        <a
+          class="type-card"
+          href="javascript:void(0);"
+          data-type="Reverse"
+          data-keywords="逆向分析 reverse 反编译 汇编 比赛真题"
+          data-id="re1"
+          data-title="逆向分析"
+        >
+          <span class="card-name">逆向分析</span>
+          <span class="card-stats">
+            <span class="stat n-blue"
+              ><b class="stat-num">01</b
+              ><span class="stat-lbl">编号</span></span
+            >
+            <span class="stat n-amber"
+              ><b class="stat-num">中等</b
+              ><span class="stat-lbl">难度</span></span
+            >
+          </span>
+          <span class="card-tags">
+            <span>REVERSE</span>
+          </span>
+        </a>
+        <a
+          class="type-card"
+          href="javascript:void(0);"
+          data-type="Crypto"
+          data-keywords="密码学 crypto 加密 rsa 编码 平台"
+          data-id="crypto1"
+          data-title="密码学"
+          data-env-link="./crypto1.html"
+        >
+          <span class="card-name">密码学</span>
+          <span class="card-stats">
+            <span class="stat n-blue"
+              ><b class="stat-num">01</b
+              ><span class="stat-lbl">编号</span></span
+            >
+            <span class="stat n-amber"
+              ><b class="stat-num">中等</b
+              ><span class="stat-lbl">难度</span></span
+            >
+          </span>
+          <span class="card-tags">
+            <span>CRYPTO</span>
+          </span>
+        </a>
+        <a
+          class="type-card"
+          href="javascript:void(0);"
+          data-type="MISC"
+          data-keywords="杂项取证 misc 取证 隐写 图片 平台"
+          data-id="misc1"
+          data-title="杂项取证"
+          data-env-link="./misc1.html"
+        >
+          <span class="card-name">杂项取证</span>
+          <span class="card-stats">
+            <span class="stat n-blue"
+              ><b class="stat-num">01</b
+              ><span class="stat-lbl">编号</span></span
+            >
+            <span class="stat n-amber"
+              ><b class="stat-num">简单</b
+              ><span class="stat-lbl">难度</span></span
+            >
+          </span>
+          <span class="card-tags">
+            <span>MISC</span>
+          </span>
+        </a>
+        <a
+          class="type-card"
+          href="javascript:void(0);"
+          data-type="PWN"
+          data-keywords="入门PWN pwn 比赛真题"
+          data-id="pwn1"
+          data-title="入门PWN"
+          data-env-link="./pwn1.html"
+        >
+          <span class="card-name">入门PWN</span>
+          <span class="card-stats">
+            <span class="stat n-blue"
+              ><b class="stat-num">01</b
+              ><span class="stat-lbl">编号</span></span
+            >
+            <span class="stat n-amber"
+              ><b class="stat-num">困难</b
+              ><span class="stat-lbl">难度</span></span
+            >
+          </span>
+          <span class="card-tags">
+            <span>PWN</span>
+          </span>
+        </a>
+        <a
+          class="type-card"
+          href="javascript:void(0);"
+          data-type="Mobile"
+          data-keywords="移动安全 mobile android ios 反调试 平台"
+          data-id="mobile1"
+          data-title="移动安全"
+          data-env-link="./mobile1.html"
+        >
+          <span class="card-name">移动安全</span>
+          <span class="card-stats">
+            <span class="stat n-blue"
+              ><b class="stat-num">01</b
+              ><span class="stat-lbl">编号</span></span
+            >
+            <span class="stat n-amber"
+              ><b class="stat-num">中等</b
+              ><span class="stat-lbl">难度</span></span
+            >
+          </span>
+          <span class="card-tags">
+            <span>MOBILE</span>
+          </span>
+        </a>
+        <a
+          class="type-card"
+          href="javascript:void(0);"
+          data-type="MISC"
+          data-keywords="流量分析 misc 抓包 pcap 协议 平台"
+          data-id="pcap1"
+          data-title="流量分析"
+          data-env-link="./pcap1.html"
+        >
+          <span class="card-name">流量分析</span>
+          <span class="card-stats">
+            <span class="stat n-blue"
+              ><b class="stat-num">02</b
+              ><span class="stat-lbl">编号</span></span
+            >
+            <span class="stat n-amber"
+              ><b class="stat-num">中等</b
+              ><span class="stat-lbl">难度</span></span
+            >
+          </span>
+          <span class="card-tags">
+            <span>MISC</span>
+          </span>
+        </a>
+      </div>
+      <p class="types-empty" id="typesEmpty" hidden>
+        没有符合条件的题型，换个筛选试试
+      </p>
+    </section>
+
+    <!-- ========== 排行榜页 ========== -->
+    <section id="view-rank" class="view rank-page" hidden>
+      <div class="types-band">
+        <a class="back-link" href="#/">← 返回</a>
+        <h2>排行榜</h2>
+        <p>按积分实时排序 · 解出越多，排名越高</p>
+      </div>
+      <div class="rank-summary" id="rankSummary"></div>
+      <div class="rank-podium" id="rankPodium"></div>
+      <div class="rank-table-wrap">
+        <table class="rank-table">
+          <thead>
+            <tr>
+              <th class="col-rank">排名</th>
+              <th>选手</th>
+              <th>所属院校</th>
+              <th class="num">解出</th>
+              <th class="num">积分</th>
+              <th>最近活跃</th>
+            </tr>
+          </thead>
+          <tbody id="rankBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="modal-overlay" id="modalOverlay" hidden>
+      <div class="modal-box">
+        <div class="modal__header">
+          <div class="modal__heading">
+            <h3 id="modalTitle">题目标题</h3>
+            <span class="modal__tag" id="modalTag">入门</span>
+            <span class="modal__solved" id="modalSolved" hidden>已解出</span>
+          </div>
+          <button class="modal__close" id="modalClose" aria-label="关闭">
+            ×
+          </button>
+        </div>
+        <div class="modal__body">
+          <div class="modal__info" id="modalInfo"></div>
+
+          <div class="modal__env-row" id="modalEnvRow">
+            <a class="env-btn" id="envLinkBtn" target="_blank" rel="noopener"
+              >跳转环境</a
+            >
+          </div>
+
+          <div class="modal__files-row" id="modalFilesRow" hidden>
+            <span class="files-title">题目附件</span>
+            <div class="files-list" id="modalFilesList"></div>
+          </div>
+
+          <div class="modal__submit">
+            <label>提交Flag</label>
+            <div class="submit-row">
+              <input id="flagInput" type="text" placeholder="flag{xxx}" />
+              <button id="flagSubmitBtn">提交</button>
+            </div>
+            <div class="submit-msg" id="submitMsg"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== 登录弹窗 ========== -->
+    <div class="modal-overlay" id="loginOverlay" hidden>
+      <div class="modal-box login-box">
+        <div class="modal__header">
+          <div class="modal__heading">
+            <h3 id="loginTitle">登录 practiceCTF</h3>
+          </div>
+          <button class="modal__close" id="loginClose" aria-label="关闭">×</button>
+        </div>
+        <div class="modal__body">
+          <div class="login-tabs">
+            <button class="login-tab is-active" type="button" data-mode="login">登录</button>
+            <button class="login-tab" type="button" data-mode="register">注册</button>
+          </div>
+          <label class="login-field">
+            <span>用户名</span>
+            <input id="loginUser" type="text" placeholder="请输入用户名" autocomplete="username" />
+          </label>
+          <label class="login-field">
+            <span>密码</span>
+            <input id="loginPass" type="password" placeholder="请输入密码" autocomplete="current-password" />
+          </label>
+          <div class="submit-msg" id="loginMsg"></div>
+          <button class="login-submit" id="loginSubmit">登录</button>
+          <p class="login-hint">演示站点：任意用户名 + 至少 4 位密码即可登录，数据仅保存在本机浏览器。</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>© 2026 practiceCTF</footer>
+    <script src="script.js"></script>
+  </body>
+</html>

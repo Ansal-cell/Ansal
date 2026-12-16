@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SQLi Lab · 登录</title>
+    <link rel="stylesheet" href="/css/web1.css" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>登录</h1>
+      <p class="subtitle">
+        ⚠️故意存在漏洞的实验环境，仅限本地练习，请勿对外进行漏洞注入，否则后果自负！
+      </p>
+
+      <form id="loginForm">
+        <label for="username">用户名</label>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          autocomplete="off"
+          placeholder="用户名/手机号/邮箱"
+        />
+
+        <label for="password">密码</label>
+        <input
+          id="password"
+          name="password"
+          type="text"
+          autocomplete="off"
+          placeholder="请输入密码"
+        />
+
+        <button type="submit">登 录</button>
+      </form>
+
+      <div id="message" class="message" hidden></div>
+
+      <details class="hint">
+        <summary>实验提示：可尝试的注入载荷</summary>
+        <ul>
+          <li>
+            用户名：<code>admin' -- </code>　密码：随意填（注释掉密码校验）
+          </li>
+          <li>用户名：<code>' OR 1=1 -- </code>　密码：随意填（恒真条件）</li>
+          <li>用户名：<code>' OR '1'='1' -- </code>　密码：随意填</li>
+        </ul>
+      </details>
+    </main>
+
+    <script src="/js/web1.js"></script>
+  </body>
+</html>
