@@ -93,7 +93,7 @@ const CHALLENGES = {
     files: [
       {
         name: "pwn1",
-        href: "./files/pwn1",
+        href: "files/pwn1",
       },
     ],
     desc: `
@@ -109,7 +109,7 @@ const CHALLENGES = {
     files: [
       {
         name: "mobile1.apk",
-        href: "./files/mobile1.apk",
+        href: "files/mobile1.apk",
       },
     ],
     desc: `
@@ -125,7 +125,7 @@ const CHALLENGES = {
     files: [
       {
         name: "pcap1.pcap",
-        href: "./files/pcap1.pcap",
+        href: "files/pcap1.pcap",
       },
     ],
     desc: `
